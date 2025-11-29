@@ -18,8 +18,11 @@ export async function activate(context: vscode.ExtensionContext) {
     debug: { module: serverModule, transport: TransportKind.ipc }
   };
 
-  const exts = await vscode.workspace.getConfiguration('pico8').get('fileExtensions').map(s => s.trim().replace(/^\.+/, "")).join(",");
-
+  const cfg = await vscode.workspace.getConfiguration('pico8');
+  let exts = cfg.get<Array<string>>('fileExtensions')?.map(s => s.trim().replace(/^\.+/, "")).join(",");
+  if (!exts) {
+    exts = "p8,lua,p8lua";
+  }
   const clientOptions: LanguageClientOptions = {
     documentSelector: [
       { scheme: 'file', language: 'pico-8' },

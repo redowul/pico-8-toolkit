@@ -87,7 +87,7 @@
         "pico8.pico8SourceVersion": {
           "type":"number",
           "default": 43,
-          "description": "PICO-8 Lua dialect version number to declare in generated .p8 files.",
+          "description": "PICO-8 Lua dialect version number to declare in generated .p8 files."
         }
       }
     }

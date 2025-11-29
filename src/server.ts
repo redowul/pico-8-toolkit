@@ -13,7 +13,7 @@ if (process.env.VSCODE_TEST !== 'true') {
 
   const TOKEN_MAX = 8192;
 
-  function endsWithAny(s: string, ends: Array<string>) : boolean {
+  function endsWithAny(s: string, ends: Array<string>): boolean {
     return ends.some(e => s.endsWith(e));
   }
 
@@ -74,25 +74,29 @@ if (process.env.VSCODE_TEST !== 'true') {
     });
   }
 
-let configurable: boolean = false;
-const defaultFileExts = [".p8", ".lua", ".p8lua"];
-let fileExts = defaultFileExts;
-let folderable: boolean = false;
+  let configurable: boolean = false;
+  const defaultFileExts = [".p8", ".lua", ".p8lua"];
+  let fileExts = defaultFileExts;
+  let folderable: boolean = false;
 
   connection.onInitialize((params: InitializeParams) => {
     let caps = params.capabilities;
     configurable = !!(caps.workspace && !!caps.workspace.configuration);
     folderable = !!(caps.workspace && !!caps.workspace.workspaceFolders);
-    rootFolder = new URL(params.rootUri).pathname;
-
-    return {capabilities: {
-      textDocumentSync: TextDocumentSyncKind.Incremental,
-      workspace: {
-        workspaceFolders: folderable ? { supported: true, changeNotifications: true } : undefined,
-        didChangeWatchedFiles: { dynamicRegistration: true }
-      }
+    if (params.rootUri) {
+      rootFolder = new URL(params.rootUri).pathname;
     }
-  }});
+
+    return {
+      capabilities: {
+        textDocumentSync: TextDocumentSyncKind.Incremental,
+        workspace: {
+          workspaceFolders: folderable ? { supported: true, changeNotifications: true } : undefined,
+          didChangeWatchedFiles: { dynamicRegistration: true }
+        }
+      }
+    };
+  });
 
   connection.onInitialized(() => {
     if (configurable) {
