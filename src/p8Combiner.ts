@@ -1,5 +1,4 @@
 import * as os from 'os';
-import * as fs from 'fs';
 import * as path from 'path';
 import * as vscode from 'vscode';
 
@@ -24,7 +23,7 @@ export async function combineP8Files(context: vscode.ExtensionContext, outputPat
   for (const filePath of selectedPaths) {
     let content: string;
     try {
-      content = fs.readFileSync(filePath, 'utf8');
+      content = await vscode.workspace.fs.readFile(filePath, 'utf8');
     } catch (err) {
       vscode.window.showErrorMessage(`Failed to read ${filePath}: ${(err as Error).message}`);
       return;
@@ -65,8 +64,9 @@ export async function combineP8Files(context: vscode.ExtensionContext, outputPat
     return;
   }
 
+  const p8ver = await vscode.workspace.getConfiguration('pico8').get('pico8SourceVersion');
   // Compose the output
-  let finalOutput = `pico-8 cartridge // http://www.pico-8.com\nversion 36\n__lua__\n`;
+  let finalOutput = `pico-8 cartridge // http://www.pico-8.com\nversion ${p8ver}\n__lua__\n`;
   finalOutput += luaChunks.join('\n\n');
 
   for (const section of NON_LUA_SECTIONS) {
@@ -97,7 +97,7 @@ export async function combineP8Files(context: vscode.ExtensionContext, outputPat
   }
 
   // Case 2: Save directly to full file path
-  fs.writeFileSync(resolvedOutputPath, finalOutput, 'utf8');
+  await vscode.workspace.fs.writeFile(resolvedOutputPath, finalOutput, 'utf8');
   vscode.window.showInformationMessage(`Combined file saved to ${resolvedOutputPath}`);
 }
 

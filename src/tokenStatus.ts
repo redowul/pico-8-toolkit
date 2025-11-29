@@ -5,7 +5,7 @@ let statusBarItem: vscode.StatusBarItem;
 export function initTokenStatus(context: vscode.ExtensionContext) {
   statusBarItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 100);
   statusBarItem.text = '$(debug-breakpoint-log-unverified) Tokens: ?';
-  statusBarItem.tooltip = 'Click to choose which .p8 files are counted';
+  statusBarItem.tooltip = 'Click to choose which PICO-8 files are counted';
   statusBarItem.command = 'pico-8.selectFiles'; 
   statusBarItem.show();
   context.subscriptions.push(statusBarItem);
@@ -53,6 +53,6 @@ export function updateTokenTooltip(data: {
     markdown.isTrusted = false;
     statusBarItem.tooltip = markdown;
   } else {
-    statusBarItem.tooltip = 'Click to choose which .p8 files are counted';
+    statusBarItem.tooltip = 'Click to choose which PICO-8 files are counted';
   }
 }
