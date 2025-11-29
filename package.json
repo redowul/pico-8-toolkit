@@ -33,7 +33,8 @@
           "PICO-8 Lua"
         ],
         "extensions": [
-          ".lua"
+          ".lua",
+          ".p8lua"
         ]
       }
     ],
