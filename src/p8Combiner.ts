@@ -23,7 +23,8 @@ export async function combineP8Files(context: vscode.ExtensionContext, outputPat
   for (const filePath of selectedPaths) {
     let content: string;
     try {
-      content = await vscode.workspace.fs.readFile(filePath, 'utf8');
+      const rawContent = await vscode.workspace.fs.readFile(vscode.Uri.file(filePath));
+      content = new TextDecoder().decode(rawContent);
     } catch (err) {
       vscode.window.showErrorMessage(`Failed to read ${filePath}: ${(err as Error).message}`);
       return;
@@ -97,7 +98,7 @@ export async function combineP8Files(context: vscode.ExtensionContext, outputPat
   }
 
   // Case 2: Save directly to full file path
-  await vscode.workspace.fs.writeFile(resolvedOutputPath, finalOutput, 'utf8');
+  await vscode.workspace.fs.writeFile(vscode.Uri.file(resolvedOutputPath), new TextEncoder().encode(finalOutput));
   vscode.window.showInformationMessage(`Combined file saved to ${resolvedOutputPath}`);
 }
 

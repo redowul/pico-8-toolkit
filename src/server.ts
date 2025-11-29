@@ -119,7 +119,7 @@ if (process.env.VSCODE_TEST !== 'true') {
       if ("fileExtensions" in p8config) {
         const exts = p8config.fileExtensions;
         if (exts && Array.isArray(exts)) {
-          if (exts.length == 0 || (typeof exts[0] === "string")) {
+          if (exts.length === 0 || (typeof exts[0] === "string")) {
             fileExts = exts;
             return;
           }
@@ -128,7 +128,7 @@ if (process.env.VSCODE_TEST !== 'true') {
       // otherwise, fall out and use the defaults
     }
     fileExts = defaultFileExts;
-  })
+  });
 
   sendTotalTokenStatus();
   documents.listen(connection);
