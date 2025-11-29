@@ -12,7 +12,12 @@ export function registerFileSelectionCommand(
 ) {
   context.subscriptions.push(
     vscode.commands.registerCommand('pico-8.selectFiles', async () => {
-      const allFiles = await vscode.workspace.findFiles('**/*.p8');
+      const cfg = await vscode.workspace.getConfiguration('pico8');
+      let exts = cfg.get<Array<string>>('fileExtensions')?.map(s => s.trim().replace(/^\.+/, "")).join(",");
+      if (!exts) {
+        exts = "p8,lua,p8lua";
+      }
+      const allFiles = await vscode.workspace.findFiles(`**/*.{${exts}}`);
       const stored: string[] | undefined = context.workspaceState.get(storageKey);
       const previouslySelected = new Set(stored ?? []);
       const isFirstTime = stored === undefined;

@@ -33,7 +33,8 @@
           "PICO-8 Lua"
         ],
         "extensions": [
-          ".lua"
+          ".lua",
+          ".p8lua"
         ]
       }
     ],
@@ -73,6 +74,20 @@
           "default": "",
           "description": "The full path to your PICO-8 binary executable. Example: /home/user/apps/pico8/pico8",
           "markdownDescription": "Path to the PICO-8 executable. This is used for running a passed .p8 file."
+        },
+        "pico8.fileExtensions": {
+          "type":"array",
+          "items": {
+            "type": "string",
+            "pattern": "^\\.[A-Za-z0-9_-]+$"
+          },
+          "default": [".p8", ".lua", ".p8lua"],
+          "description": "Extensions of files to offer for PICO-8 token counting and compilation."
+        },
+        "pico8.pico8SourceVersion": {
+          "type":"number",
+          "default": 43,
+          "description": "PICO-8 Lua dialect version number to declare in generated .p8 files."
         }
       }
     }
